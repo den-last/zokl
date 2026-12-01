@@ -180,6 +180,10 @@
     }
     .button-wrap {
       margin-top: 38px;
+      gap: 20px;
+      @media screen and (max-width: 1365px) {
+        flex-wrap: wrap;
+      }
       .button {
         border-color: #fff;
         @media screen and (max-width: 480px) {
@@ -207,7 +211,8 @@
     position: relative;
     color: #7e859c;
     font-size: 12px;
-    max-width: 135px;
+    width: max-content;
+    max-width: 160px;
     @media screen and (max-width: 767px) {
       display: none;
     }
@@ -224,8 +229,11 @@
     }
     &0 {
       position: absolute;
-      right: 30px;
+      right: -30px;
       top: 7dvh;
+      @media screen and (max-width: 992px) {
+        right: 30px;
+      }
     }
     &1 {
       position: absolute;
@@ -243,6 +251,14 @@
         bottom: 13dvh;
       }
     }
+    &3 {
+      position: absolute;
+      left: -50px;
+      bottom: 50%;
+      @media screen and (max-width: 1499px) {
+        bottom: 46dvh;
+      }
+    }
     &._white {
       color: #fff;
     }
@@ -258,7 +274,7 @@
     }
     &-card {
       height: auto;
-      padding: 25px 35px;
+      padding: 25px 32px;
       background: #d4e0f14f;
       border: 1px solid rgba(255, 255, 255, 0.66);
       // border-image: linear-gradient(
@@ -313,17 +329,30 @@
       }
     }
     &-tags {
-      gap: 8px;
+      gap: 7px;
       margin-top: 23px;
       flex-wrap: wrap;
     }
     &-tag {
-      padding: 8px 27px;
+      padding: 7px 15px;
       background: #fff;
       border-radius: 20px;
       color: $darkblue;
       @media screen and (max-width: 1799px) {
         padding: 6px 18px;
+      }
+    }
+    .contacts-wrap {
+      gap: 18px;
+      margin-top: 24px;
+      .contact-elem {
+        align-items: center;
+        .icon-wrap {
+          background: #ffffff;
+        }
+        .txt-main {
+          font-size: 18px;
+        }
       }
     }
   }
@@ -511,6 +540,69 @@
       background: #ffffff99;
     }
   }
+
+  &.type2 {
+    .img-wrap {
+      @media screen and (max-width: 767px) {
+        display: none;
+      }
+    }
+    .txt-wrap {
+      @media screen and (max-width: 767px) {
+        background: linear-gradient(180deg, #d2e1f7 0%, #fef3f2 100%);
+        border-radius: 20px;
+        margin-bottom: 16px;
+        padding: 32px 16px;
+      }
+      .banner-aside {
+        @media screen and (max-width: 767px) {
+          display: none;
+        }
+      }
+      img.mobile {
+        display: none;
+        @media screen and (max-width: 767px) {
+          display: block;
+          max-width: 400px;
+          width: 100%;
+          margin-bottom: 32px;
+        }
+      }
+      .txt {
+        @media screen and (max-width: 767px) {
+          display: block;
+        }
+      }
+    }
+    .float-elems {
+      @media screen and (max-width: 767px) {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+    .float-elem {
+      @media screen and (max-width: 767px) {
+        display: block;
+        position: static;
+        width: 100%;
+        max-width: none;
+      }
+    }
+    .banner-aside.mobile {
+      display: none;
+      @media screen and (max-width: 767px) {
+        display: flex;
+      }
+      .banner-aside-card {
+        padding: 16px;
+      }
+      .banner-aside-tag {
+        width: 100%;
+      }
+    }
+  }
 }
 .banner-aside-advs {
   gap: 30px;
@@ -560,8 +652,8 @@
         gap: 12px;
       }
       @media screen and (max-width: 480px) {
-          padding: 52vw 15px 15px;
-        }
+        padding: 52vw 15px 15px;
+      }
       .subtitle {
         font-weight: 600;
         font-size: 24px;
@@ -604,8 +696,8 @@
     .button {
       transition: 0.3s;
       @media screen and (max-width: 480px) {
-          min-width: auto;
-        }
+        min-width: auto;
+      }
       &:hover {
         transition: 0.3s;
         border: 1px solid $orange;
