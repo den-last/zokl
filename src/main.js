@@ -123,21 +123,69 @@ const swiperStages = new Swiper('.swiperStages', {
     nextEl: '.stages-arrow.next',
     prevEl: '.stages-arrow.prev',
   },
-  // breakpoints: {
-  //   0: {
-  //     slidesPerView: 1.3,
-  //     spaceBetween: 10
-  //   },
-  //   481: {
-  //     slidesPerView: 2,
-  //     spaceBetween: 15
-  //   },
-  //   1366: {
-  //     slidesPerView: 3,
-  //     spaceBetween: 20
-  //   }
-  // }
+  
 })
+
+// const swiperRoute = new Swiper('.swiperRoute', {
+//   slidesPerView: 4,
+//   spaceBetween: 20,
+
+//   breakpoints: {
+//     0: {
+//       slidesPerView: 1.3,
+//       spaceBetween: 10
+//     },
+//     481: {
+//       slidesPerView: 2,
+//       spaceBetween: 20
+//     },
+//     993: {
+//       slidesPerView: 3,
+//       spaceBetween: 20
+//     },
+//     1366: {
+//       slidesPerView: 4,
+//       spaceBetween: 20
+//     }
+//   }
+  
+// })
+let swiperRoute;
+
+function initSwiperRoute() {
+  if (window.innerWidth <= 599) {
+    if (swiperRoute) {
+      swiperRoute.destroy(true, true);
+      swiperRoute = undefined;
+    }
+  } else {
+    if (!swiperRoute) {
+      swiperRoute = new Swiper('.swiperRoute', {
+        slidesPerView: 4,
+        spaceBetween: 20,
+
+        breakpoints: {
+          600: {
+            slidesPerView: 2,
+            spaceBetween: 20
+          },
+          993: {
+            slidesPerView: 3,
+            spaceBetween: 20
+          },
+          1366: {
+            slidesPerView: 4,
+            spaceBetween: 20
+          }
+        }
+      });
+    }
+  }
+}
+
+initSwiperRoute();
+
+window.addEventListener('resize', initSwiperRoute);
 const mainBannerSwiper = new Swiper('.mainBannerSwiper', {
   spaceBetween: 30,
   effect: 'fade',

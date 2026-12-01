@@ -360,7 +360,21 @@
 //         padding-top: 28px;
 //     }
 // }
+.pt80 {
+  padding-top: 80px;
 
+  @media screen and (max-width: 992px) {
+    padding-top: 30px;
+  }
+}
+
+.pb80 {
+  padding-bottom: 80px;
+
+  @media screen and (max-width: 992px) {
+    padding-bottom: 30px;
+  }
+}
 .pt60 {
   padding-top: 60px;
 

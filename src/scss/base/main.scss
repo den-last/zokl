@@ -97,6 +97,13 @@ img {
   @media screen and (max-width: 992px) {
     margin-bottom: 25px;
   }
+  .subtitle {
+    width: max-content;
+    padding: 10px 20px;
+    border: 1px solid #AEB6CB;
+    border-radius: 30px;
+    margin: 0 auto 24px;
+  }
   h2 {
     line-height: 1.2;
   }
